@@ -1,0 +1,11 @@
+movie_id,movie_title,avg_rating,review_count,rating_stddev,min_rating,max_rating
+408,"Close Shave, A (1995)",4.4911,112,0.771,1,5
+318,Schindler's List (1993),4.4664,298,0.8291,1,5
+169,"Wrong Trousers, The (1993)",4.4661,118,0.8236,1,5
+483,Casablanca (1942),4.4568,243,0.7281,1,5
+114,Wallace & Gromit: The Best of Aardman Animation (1996),4.4478,67,0.7644,2,5
+64,"Shawshank Redemption, The (1994)",4.4452,283,0.767,1,5
+603,Rear Window (1954),4.3876,209,0.7126,1,5
+12,"Usual Suspects, The (1995)",4.3858,267,0.8255,1,5
+50,Star Wars (1977),4.3585,583,0.8813,1,5
+178,12 Angry Men (1957),4.344,125,0.7196,2,5

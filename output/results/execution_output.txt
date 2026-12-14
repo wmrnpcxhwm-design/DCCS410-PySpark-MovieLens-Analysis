@@ -1,0 +1,37 @@
+=== Physical Execution Plan Verification ===
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [avg_rating DESC NULLS LAST, review_count DESC NULLS LAST], true, 0
+   +- Exchange rangepartitioning(avg_rating DESC NULLS LAST, review_count DESC NULLS LAST, 8)
+      +- BroadcastHashJoin [movie_id], [movie_id], LeftOuter, BuildRight, false
+         :- Filter (review_count >= 20)
+         :  +- HashAggregate(keys=[movie_id], functions=[avg(rating), count(rating), stddev_samp(rating), min(rating), max(rating)])
+         :     +- Exchange hashpartitioning(movie_id, 8)
+         :        +- HashAggregate(keys=[movie_id], functions=[partial_avg(rating), partial_count(rating), partial_stddev_samp(rating), partial_min(rating), partial_max(rating)])
+         :           +- InMemoryTableScan [movie_id, rating]
+         +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, true] as bigint)))
+            +- FileScan csv [_c0,_c1] (data/ml-100k/u.item)
+
+=== Dataset & Summary Metrics ===
+Valid Ratings     : 100,000
+Distinct Movies   : 1,682
+Distinct Users    : 943
+Qualified Movies  : 939 (review_count >= 20)
+Global Mean Rating: 3.5299
+
+=== Global Rating Distribution (1 to 5 Stars) ===
++------+------------+----------------+
+|rating|record_count|percentage_share|
++------+------------+----------------+
+|1     |6110        |6.11            |
+|2     |11370       |11.37           |
+|3     |27145       |27.15           |
+|4     |34174       |34.17           |
+|5     |21201       |21.20           |
++------+------------+----------------+
+
+=== Pipeline Runtime Breakdown ===
+Data Loading & Cleaning       : 2.7301 s
+Distributed Aggregation & Plan: 1.6697 s
+CSV Result Persistence        : 0.8709 s
+Total End-to-End Runtime      : 7.0043 s

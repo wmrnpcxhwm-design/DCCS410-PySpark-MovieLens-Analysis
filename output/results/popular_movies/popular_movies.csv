@@ -1,0 +1,11 @@
+movie_id,movie_title,avg_rating,review_count,rating_stddev,min_rating,max_rating
+50,Star Wars (1977),4.3585,583,0.8813,1,5
+258,Contact (1997),3.8035,509,0.9945,1,5
+100,Fargo (1996),4.1555,508,0.9758,1,5
+181,Return of the Jedi (1983),4.0079,507,0.9239,1,5
+294,Liar Liar (1997),3.1567,485,1.0985,1,5
+286,"English Patient, The (1996)",3.6569,481,1.1694,1,5
+288,Scream (1996),3.4414,478,1.1167,1,5
+1,Toy Story (1995),3.8783,452,0.9279,1,5
+300,Air Force One (1997),3.6311,431,0.998,1,5
+121,Independence Day (ID4) (1996),3.4382,429,1.1166,1,5
